@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.15"
+  },
+  "update": {
+    "channel": "stable"
+  },
+  "auth": {
+    "profiles": {
+      "anthropic:default": {
+        "provider": "anthropic",
+        "mode": "api_key"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-5",
+        "fallbacks": [
+          "anthropic/claude-haiku-4-5"
+        ]
+      },
+      "workspace": "~/.openclaw/workspace-main",
+      "heartbeat": {
+        "every": "30m",
+        "target": "last"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    },
+    "list": [
+      {
+        "id": "main",
+        "workspace": "~/.openclaw/workspace-main",
+        "model": {
+          "primary": "anthropic/claude-opus-4-6"
+        },
+        "identity": {
+          "name": "Main",
+          "emoji": "🧠"
+        }
+      },
+      {
+        "id": "bdr",
+        "name": "BDR",
+        "workspace": "~/.openclaw/workspace-bdr",
+        "agentDir": "~/.openclaw/agents/bdr/agent",
+        "heartbeat": { "every": "0m" },
+        "identity": { "name": "BDR", "emoji": "🎯" },
+        "tools": {
+          "allow": ["read", "write"],
+          "deny": ["exec"]
+        }
+      },
+      {
+        "id": "sdr",
+        "name": "SDR",
+        "workspace": "~/.openclaw/workspace-sdr",
+        "agentDir": "~/.openclaw/agents/sdr/agent",
+        "heartbeat": { "every": "0m" },
+        "identity": { "name": "SDR", "emoji": "🔍" },
+        "tools": {
+          "allow": ["read", "write"],
+          "deny": ["exec"]
+        }
+      },
+      {
+        "id": "closer",
+        "name": "Closer",
+        "workspace": "~/.openclaw/workspace-closer",
+        "agentDir": "~/.openclaw/agents/closer/agent",
+        "model": { "primary": "anthropic/claude-opus-4-6" },
+        "identity": { "name": "Closer", "emoji": "🤝" },
+        "tools": {
+          "allow": ["read", "write", "exec"]
+        }
+      },
+      {
+        "id": "cs",
+        "name": "CS",
+        "workspace": "~/.openclaw/workspace-cs",
+        "agentDir": "~/.openclaw/agents/cs/agent",
+        "identity": { "name": "CS", "emoji": "💚" },
+        "tools": {
+          "allow": ["read", "write", "exec"]
+        }
+      },
+      {
+        "id": "financeiro",
+        "name": "Financeiro",
+        "workspace": "~/.openclaw/workspace-financeiro",
+        "agentDir": "~/.openclaw/agents/financeiro/agent",
+        "heartbeat": { "every": "0m" },
+        "identity": { "name": "Financeiro", "emoji": "💰" },
+        "tools": {
+          "allow": ["read", "write"],
+          "deny": ["exec"]
+        }
+      },
+      {
+        "id": "juridico",
+        "name": "Jurídico",
+        "workspace": "~/.openclaw/workspace-juridico",
+        "agentDir": "~/.openclaw/agents/juridico/agent",
+        "model": { "primary": "anthropic/claude-opus-4-6" },
+        "heartbeat": { "every": "0m" },
+        "identity": { "name": "Jurídico", "emoji": "⚖️" },
+        "tools": {
+          "allow": ["read", "write"],
+          "deny": ["exec"]
+        }
+      },
+      {
+        "id": "admin",
+        "name": "Admin",
+        "workspace": "~/.openclaw/workspace-admin",
+        "agentDir": "~/.openclaw/agents/admin/agent",
+        "identity": { "name": "Admin", "emoji": "📋" },
+        "tools": {
+          "allow": ["read", "write", "exec"]
+        }
+      },
+      {
+        "id": "conteudo",
+        "name": "Conteúdo",
+        "workspace": "~/.openclaw/workspace-conteudo",
+        "agentDir": "~/.openclaw/agents/conteudo/agent",
+        "model": { "primary": "anthropic/claude-opus-4-6" },
+        "identity": { "name": "Conteúdo", "emoji": "✍️" }
+      },
+      {
+        "id": "redator",
+        "name": "Redator",
+        "workspace": "~/.openclaw/workspace-redator",
+        "agentDir": "~/.openclaw/agents/redator/agent",
+        "model": { "primary": "anthropic/claude-opus-4-6" },
+        "identity": { "name": "Redator", "emoji": "📝" },
+        "tools": {
+          "allow": ["read", "write"],
+          "deny": ["exec"]
+        }
+      },
+      {
+        "id": "design",
+        "name": "Designer",
+        "workspace": "~/.openclaw/workspace-design",
+        "agentDir": "~/.openclaw/agents/design/agent",
+        "identity": { "name": "Designer", "emoji": "🎨" },
+        "tools": {
+          "allow": ["read", "write"],
+          "deny": ["exec"]
+        }
+      },
+      {
+        "id": "comunidade",
+        "name": "Community Manager",
+        "workspace": "~/.openclaw/workspace-comunidade",
+        "agentDir": "~/.openclaw/agents/comunidade/agent",
+        "identity": { "name": "Comunidade", "emoji": "💬" },
+        "tools": {
+          "allow": ["read", "write"],
+          "deny": ["exec"]
+        }
+      },
+      {
+        "id": "trafego",
+        "name": "Gestor de Tráfego",
+        "workspace": "~/.openclaw/workspace-trafego",
+        "agentDir": "~/.openclaw/agents/trafego/agent",
+        "identity": { "name": "Tráfego", "emoji": "🚀" },
+        "tools": {
+          "allow": ["read", "write"],
+          "deny": ["exec"]
+        }
+      },
+      {
+        "id": "lancamento",
+        "name": "Gestor de Lançamento",
+        "workspace": "~/.openclaw/workspace-lancamento",
+        "agentDir": "~/.openclaw/agents/lancamento/agent",
+        "model": { "primary": "anthropic/claude-opus-4-6" },
+        "identity": { "name": "Lançamento", "emoji": "🎪" },
+        "tools": {
+          "allow": ["read", "write", "exec"]
+        }
+      },
+      {
+        "id": "rh",
+        "name": "RH",
+        "workspace": "~/.openclaw/workspace-rh",
+        "agentDir": "~/.openclaw/agents/rh/agent",
+        "heartbeat": { "every": "0m" },
+        "identity": { "name": "RH", "emoji": "👥" },
+        "tools": {
+          "allow": ["read", "write"],
+          "deny": ["exec"]
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "_comment": "DM direto com o dono → Main",
+      "agentId": "main",
+      "match": {
+        "channel": "whatsapp",
+        "peer": { "kind": "direct", "id": "+55XXXXXXXXXXX" }
+      }
+    },
+    {
+      "_comment": "Grupo CS",
+      "agentId": "cs",
+      "match": {
+        "channel": "whatsapp",
+        "peer": { "kind": "group", "id": "GRUPO_CS_ID@g.us" }
+      }
+    },
+    {
+      "_comment": "Grupo Conteúdo",
+      "agentId": "conteudo",
+      "match": {
+        "channel": "whatsapp",
+        "peer": { "kind": "group", "id": "GRUPO_CONTEUDO_ID@g.us" }
+      }
+    },
+    {
+      "_comment": "Grupo Admin",
+      "agentId": "admin",
+      "match": {
+        "channel": "whatsapp",
+        "peer": { "kind": "group", "id": "GRUPO_ADMIN_ID@g.us" }
+      }
+    },
+    {
+      "_comment": "Grupo Financeiro",
+      "agentId": "financeiro",
+      "match": {
+        "channel": "whatsapp",
+        "peer": { "kind": "group", "id": "GRUPO_FINANCEIRO_ID@g.us" }
+      }
+    },
+    {
+      "_comment": "Grupo RH",
+      "agentId": "rh",
+      "match": {
+        "channel": "whatsapp",
+        "peer": { "kind": "group", "id": "GRUPO_RH_ID@g.us" }
+      }
+    },
+    {
+      "_comment": "Grupo Closer/Vendas",
+      "agentId": "closer",
+      "match": {
+        "channel": "whatsapp",
+        "peer": { "kind": "group", "id": "GRUPO_CLOSER_ID@g.us" }
+      }
+    },
+    {
+      "_comment": "Fallback — BDR pega tudo que não tem binding",
+      "agentId": "bdr",
+      "match": {
+        "channel": "whatsapp"
+      }
+    }
+  ],
+  "session": {
+    "dmScope": "per-peer",
+    "reset": {
+      "mode": "idle",
+      "idleMinutes": 60
+    }
+  },
+  "cron": {
+    "enabled": true,
+    "maxConcurrentRuns": 2,
+    "sessionRetention": "24h"
+  },
+  "web": {
+    "enabled": true
+  },
+  "channels": {
+    "whatsapp": {
+      "dmPolicy": "open",
+      "groupPolicy": "allowlist",
+      "allowFrom": [
+        "GRUPO_CS_ID@g.us",
+        "GRUPO_CONTEUDO_ID@g.us",
+        "GRUPO_ADMIN_ID@g.us",
+        "GRUPO_FINANCEIRO_ID@g.us",
+        "GRUPO_RH_ID@g.us",
+        "GRUPO_CLOSER_ID@g.us"
+      ],
+      "ackReaction": {
+        "direct": true,
+        "group": "always"
+      },
+      "debounceMs": 0,
+      "mediaMaxMb": 50
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback"
+  },
+  "plugins": {
+    "enabled": true,
+    "entries": {
+      "whatsapp": {
+        "enabled": true
+      }
+    }
+  }
+}
